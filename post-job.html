@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>發佈需求 - 澳門人力服務平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .step { display: none; }
+        .step.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-indigo-600">澳門人力服務平台</h1>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <a href="index.html" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-home mr-1"></i>返回首頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">發佈需求</h2>
+            
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div id="step1Indicator" class="w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center text-sm font-medium">1</div>
+                        <div class="ml-2 text-sm font-medium text-indigo-600">基本資訊</div>
+                    </div>
+                    <div id="step1Line" class="flex-1 h-1 bg-indigo-600 mx-4"></div>
+                    
+                    <div class="flex items-center">
+                        <div id="step2Indicator" class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium">2</div>
+                        <div class="ml-2 text-sm font-medium text-gray-500">需求詳情</div>
+                    </div>
+                    <div id="step2Line" class="flex-1 h-1 bg-gray-300 mx-4"></div>
+                    
+                    <div class="flex items-center">
+                        <div id="step3Indicator" class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-medium">3</div>
+                        <div class="ml-2 text-sm font-medium text-gray-500">確認發佈</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="postJobForm">
+                <!-- Step 1: Basic Info -->
+                <div class="step active" id="step1">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">基本資訊</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">需求標題 *</label>
+                            <input type="text" id="jobTitle" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例如：水電維修服務" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">服務類別 *</label>
+                            <div class="relative">
+                                <input type="text" id="jobCategory" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="輸入或選擇類別..." required autocomplete="off">
+                                <div id="categorySuggestions" class="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg max-h-48 overflow-y-auto hidden">
+                                    <!-- Category suggestions will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">預算 (澳門幣)</label>
+                            <input type="number" id="jobBudget" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例如：500" min="0">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">服務地點 *</label>
+                            <input type="text" id="jobLocation" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例如：澳門半島 - 南灣" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">期望服務日期</label>
+                            <input type="date" id="jobDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">緊急程度</label>
+                            <select id="jobUrgency" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="normal">一般</option>
+                                <option value="urgent">緊急</option>
+                                <option value="very_urgent">非常緊急</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-end">
+                        <button type="button" onclick="nextStep()" class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700">
+                            下一步 <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details -->
+                <div class="step" id="step2">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">需求詳情</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">詳細描述 *</label>
+                            <textarea id="jobDescription" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="請詳細描述您的需求，包括具體要求、期望效果等..." required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">上傳圖片</label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-500 transition duration-300">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <p class="text-sm text-gray-600 mb-2">點擊上傳或拖放圖片到這裡</p>
+                                <p class="text-xs text-gray-500">支持 JPG, PNG, GIF 格式，每個文件不超過 5MB</p>
+                                <input type="file" id="jobImages" multiple accept="image/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('jobImages').click()" class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                                    選擇圖片
+                                </button>
+                            </div>
+                            <div id="imagePreview" class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <!-- Image previews will be shown here -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">技能要求</label>
+                            <textarea id="jobSkills" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例如：持有電工牌照，5年以上經驗，熟悉住宅水電維修"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">其他要求</label>
+                            <textarea id="jobRequirements" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="例如：需自備工具，工作日服務等..."></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">估計工作時長</label>
+                                <select id="jobDuration" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="">請選擇</option>
+                                    <option value="1">1小時內</option>
+                                    <option value="2">2-4小時</option>
+                                    <option value="4">半日</option>
+                                    <option value="8">1日</option>
+                                    <option value="16">2日</option>
+                                    <option value="40">1週內</option>
+                                    <option value="custom">其他</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">聯絡偏好</label>
+                                <select id="jobContactPreference" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="any">任何時間</option>
+                                    <option value="morning">上午</option>
+                                    <option value="afternoon">下午</option>
+                                    <option value="evening">晚上</option>
+                                    <option value="weekend">週末</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" onclick="prevStep()" class="border border-gray-300 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-1"></i>上一步
+                        </button>
+                        <button type="button" onclick="nextStep()" class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700">
+                            下一步 <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="step" id="step3">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">確認發佈</h3>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold text-gray-900 mb-4">需求摘要</h4>
+                        <div id="jobSummary" class="space-y-2 text-sm text-gray-600">
+                            <!-- Summary will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <div class="flex">
+                            <i class="fas fa-exclamation-triangle text-yellow-600 mt-0.5 mr-2"></i>
+                            <div>
+                                <h5 class="text-sm font-medium text-yellow-800">注意事項</h5>
+                                <p class="text-sm text-yellow-700 mt-1">
+                                    發佈需求後，平台會自動匹配符合條件的技術供應者，並向他們發送通知。
+                                    當有供應者回應時，您將收到通知。平台會收取少量服務費用。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center mb-6">
+                        <input type="checkbox" id="agreeTerms" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                        <label for="agreeTerms" class="ml-2 block text-sm text-gray-900">
+                            我已閱讀並同意平台的<a href="#" class="text-indigo-600 hover:text-indigo-500">服務條款</a>和<a href="#" class="text-indigo-600 hover:text-indigo-500">隱私政策</a>
+                        </label>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-between">
+                        <button type="button" onclick="prevStep()" class="border border-gray-300 text-gray-700 px-6 py-2 rounded-md hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-1"></i>上一步
+                        </button>
+                        <button type="submit" id="submitBtn" class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                            <i class="fas fa-check mr-1"></i>確認發佈
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentStep = 1;
+        
+        function updateStepIndicators() {
+            // Update indicators
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step${i}Indicator`);
+                const line = document.getElementById(`step${i}Line`);
+                
+                if (i <= currentStep) {
+                    indicator.classList.remove('bg-gray-300', 'text-gray-600');
+                    indicator.classList.add('bg-indigo-600', 'text-white');
+                    if (line) {
+                        line.classList.remove('bg-gray-300');
+                        line.classList.add('bg-indigo-600');
+                    }
+                } else {
+                    indicator.classList.remove('bg-indigo-600', 'text-white');
+                    indicator.classList.add('bg-gray-300', 'text-gray-600');
+                    if (line) {
+                        line.classList.remove('bg-indigo-600');
+                        line.classList.add('bg-gray-300');
+                    }
+                }
+            }
+            
+            // Update steps visibility
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            
+            // Update summary in step 3
+            if (currentStep === 3) {
+                updateSummary();
+            }
+        }
+        
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < 3) {
+                    currentStep++;
+                    updateStepIndicators();
+                }
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepIndicators();
+            }
+        }
+        
+        function validateCurrentStep() {
+            const stepElement = document.getElementById(`step${currentStep}`);
+            const requiredFields = stepElement.querySelectorAll('[required]');
+            
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    alert('請填寫所有必填欄位');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function updateSummary() {
+            const summary = {
+                '需求標題': document.getElementById('jobTitle').value,
+                '服務類別': document.getElementById('jobCategory').value,
+                '預算': document.getElementById('jobBudget').value ? `MOP ${document.getElementById('jobBudget').value}` : '面議',
+                '服務地點': document.getElementById('jobLocation').value,
+                '服務日期': document.getElementById('jobDate').value || '盡快',
+                '緊急程度': document.getElementById('jobUrgency').value === 'normal' ? '一般' : 
+                          document.getElementById('jobUrgency').value === 'urgent' ? '緊急' : '非常緊急',
+                '詳細描述': document.getElementById('jobDescription').value,
+                '技能要求': document.getElementById('jobSkills').value || '無特殊要求',
+                '其他要求': document.getElementById('jobRequirements').value || '無其他要求',
+                '上傳圖片': uploadedImages.length > 0 ? `${uploadedImages.length} 張圖片` : '無圖片'
+            };
+            
+            const summaryDiv = document.getElementById('jobSummary');
+            summaryDiv.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(summary)) {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between py-1';
+                item.innerHTML = `
+                    <span class="font-medium text-gray-700">${key}:</span>
+                    <span class="text-gray-600">${value}</span>
+                `;
+                summaryDiv.appendChild(item);
+            }
+        }
+        
+        // Convert images to base64 for storage
+        async function convertImagesToBase64() {
+            const imagePromises = uploadedImages.map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: reader.result
+                    });
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            });
+            
+            return Promise.all(imagePromises);
+        }
+        
+        // Handle form submission
+        document.getElementById('postJobForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!document.getElementById('agreeTerms').checked) {
+                alert('請同意服務條款和隱私政策');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>發佈中...';
+            
+            try {
+                // Check authentication
+                const userId = localStorage.getItem('userId');
+                if (!userId) {
+                    alert('請先登入');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                
+                // Get user info
+                const userResponse = await fetch(`tables/users/${userId}`);
+                const user = await userResponse.json();
+                
+                // Convert images if any
+                let images = [];
+                if (uploadedImages.length > 0) {
+                    images = await convertImagesToBase64();
+                }
+                
+                // Create job data
+                const jobData = {
+                    title: document.getElementById('jobTitle').value,
+                    category: document.getElementById('jobCategory').value,
+                    description: document.getElementById('jobDescription').value,
+                    budget: document.getElementById('jobBudget').value ? parseFloat(document.getElementById('jobBudget').value) : 0,
+                    location: document.getElementById('jobLocation').value,
+                    images: images,
+                    client_id: userId,
+                    client_display_name: `用戶${user.name.charAt(0)}**`, // 匿名顯示
+                    status: 'pending',
+                    hide_contact: true, // 隱藏聯絡信息
+                    platform_fee: 1, // 平台服務費1元
+                    is_paid: false, // 初始未付費
+                    start_date: document.getElementById('jobDate').value ? new Date(document.getElementById('jobDate').value).getTime() : null,
+                    end_date: null,
+                    created_at: Date.now(),
+                    updated_at: Date.now()
+                };
+                
+                // Post job
+                const jobResponse = await fetch('tables/jobs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(jobData)
+                });
+                
+                if (jobResponse.ok) {
+                    const job = await jobResponse.json();
+                    
+                    // Notify matching providers
+                    await notifyMatchingProviders(job);
+                    
+                    alert('需求發佈成功！我們會盡快為您匹配合適的技術供應者。');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('發佈失敗，請重試');
+                }
+            } catch (error) {
+                console.error('發佈需求失敗:', error);
+                alert('發佈失敗，請重試');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-check mr-1"></i>確認發佈';
+            }
+        });
+        
+        // Agree terms checkbox
+        document.getElementById('agreeTerms').addEventListener('change', function() {
+            document.getElementById('submitBtn').disabled = !this.checked;
+        });
+        
+        // Notify matching providers
+        async function notifyMatchingProviders(job) {
+            try {
+                // Get all providers with matching skills
+                const providersResponse = await fetch('tables/users?search=provider');
+                const providersResult = await providersResponse.json();
+                
+                const matchingProviders = providersResult.data.filter(provider => {
+                    if (provider.status !== 'active' || !provider.is_verified) return false;
+                    
+                    // Simple matching based on category
+                    const providerSkills = provider.skills || [];
+                    return providerSkills.some(skill => 
+                        skill.toLowerCase().includes(job.category.toLowerCase()) ||
+                        job.category.toLowerCase().includes(skill.toLowerCase())
+                    );
+                });
+                
+                // Send notifications
+                for (const provider of matchingProviders) {
+                    const notification = {
+                        user_id: provider.id,
+                        type: 'job_match',
+                        title: '新的工作機會',
+                        content: `有一個新的${job.category}需求：${job.title}，預算MOP ${job.budget}，地點：${job.location}`,
+                        is_read: false,
+                        created_at: Date.now()
+                    };
+                    
+                    await fetch('tables/notifications', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(notification)
+                    });
+                }
+                
+                console.log(`通知了 ${matchingProviders.length} 位匹配的供應者`);
+            } catch (error) {
+                console.error('通知供應者失敗:', error);
+            }
+        }
+        
+        // Image upload and preview functionality
+        let uploadedImages = [];
+        
+        document.getElementById('jobImages').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const previewContainer = document.getElementById('imagePreview');
+            
+            // 檢查總圖片數量
+            if (uploadedImages.length + files.length > 10) {
+                alert('最多只能上傳10張圖片');
+                return;
+            }
+            
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    alert(`圖片 ${file.name} 超過 5MB 限制`);
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    alert(`文件 ${file.name} 不是圖片格式`);
+                    return;
+                }
+                
+                uploadedImages.push(file);
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageDiv = document.createElement('div');
+                    imageDiv.className = 'relative';
+                    imageDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-24 object-cover rounded-lg border border-gray-200">
+                        <button type="button" onclick="removeImage(this, '${file.name}')" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    previewContainer.appendChild(imageDiv);
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            // 更新圖片計數顯示
+            updateImageCount();
+            
+            // Clear input for next selection
+            e.target.value = '';
+        });
+        
+        function updateImageCount() {
+            // 可以添加圖片計數顯示
+            const countText = uploadedImages.length > 0 ? ` (${uploadedImages.length}/10)` : '';
+            // 可以在界面上顯示當前圖片數量
+        }
+        
+        function removeImage(button, filename) {
+            button.parentElement.remove();
+            uploadedImages = uploadedImages.filter(img => img.name !== filename);
+        }
+        
+        // Initialize
+        updateStepIndicators();
+        
+        // Category search functionality
+        const categories = [
+            '水電維修', '裝修工程', '清潔服務', '搬家服務', '電腦維修', 
+            '家電維修', '美容美髮', '健身教練', '攝影服務', '翻譯服務', '其他'
+        ];
+        
+        const categoryInput = document.getElementById('jobCategory');
+        const categorySuggestions = document.getElementById('categorySuggestions');
+        
+        categoryInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm.length === 0) {
+                categorySuggestions.classList.add('hidden');
+                return;
+            }
+            
+            const filteredCategories = categories.filter(category => 
+                category.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredCategories.length > 0) {
+                categorySuggestions.innerHTML = filteredCategories.map(category => 
+                    `<div class="px-3 py-2 hover:bg-indigo-50 cursor-pointer category-item" data-category="${category}">
+                        ${category}
+                    </div>`
+                ).join('');
+                categorySuggestions.classList.remove('hidden');
+            } else {
+                categorySuggestions.classList.add('hidden');
+            }
+        });
+        
+        // Handle category selection
+        categorySuggestions.addEventListener('click', function(e) {
+            if (e.target.classList.contains('category-item')) {
+                categoryInput.value = e.target.getAttribute('data-category');
+                categorySuggestions.classList.add('hidden');
+            }
+        });
+        
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!categoryInput.contains(e.target) && !categorySuggestions.contains(e.target)) {
+                categorySuggestions.classList.add('hidden');
+            }
+        });
+    </script>
+
+    <!-- Admin Login Section -->
+    <section class="py-8 bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <a href="admin.html" class="text-gray-500 hover:text-indigo-600 text-sm">
+                <i class="fas fa-cog mr-1"></i>管理員登入
+            </a>
+        </div>
+    </section>
+</body>
+</html>

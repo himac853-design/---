@@ -1,0 +1,19 @@
+{
+  "name": "macau-job-platform",
+  "version": "1.0.0",
+  "description": "澳門人力服務平台 - 靜態網站部署配置",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -p 8080",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "echo 'Deploy to GitHub Pages automatically'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/macau-job-platform.git"
+  },
+  "keywords": ["job-platform", "macau", "static-site", "html", "css", "javascript"],
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://your-username.github.io/macau-job-platform"
+}

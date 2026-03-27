@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服務評價 - 澳門勞務平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .star-rating {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .star {
+            font-size: 24px;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star:hover,
+        .star.active {
+            color: #fbbf24;
+        }
+        .star.hover {
+            color: #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">澳門勞務平台</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="my-demands.html" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-arrow-left mr-1"></i>返回我的需求
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Progress Steps -->
+        <div class="mb-8">
+            <div class="flex items-center">
+                <div class="flex items-center text-green-600">
+                    <div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-sm font-medium">確認完成</span>
+                </div>
+                <div class="flex-1 border-t-2 border-green-600 mx-4"></div>
+                <div class="flex items-center text-indigo-600">
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                        2
+                    </div>
+                    <span class="ml-2 text-sm font-medium">互相評價</span>
+                </div>
+                <div class="flex-1 border-t-2 border-gray-300 mx-4"></div>
+                <div class="flex items-center text-gray-400">
+                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center">
+                        3
+                    </div>
+                    <span class="ml-2 text-sm font-medium">完成</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">服務評價</h2>
+            <p class="text-gray-600">請對本次服務進行評價，您的評價將幫助其他用戶做出更好的選擇</p>
+        </div>
+
+        <!-- Job Summary -->
+        <div id="jobSummary" class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <!-- Job summary will be loaded here -->
+        </div>
+
+        <!-- Review Form -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <form id="reviewForm">
+                <!-- Overall Rating -->
+                <div class="mb-8">
+                    <label class="block text-lg font-medium text-gray-900 mb-4">整體評分</label>
+                    <div class="star-rating" id="overallRating">
+                        <i class="fas fa-star star" data-rating="1"></i>
+                        <i class="fas fa-star star" data-rating="2"></i>
+                        <i class="fas fa-star star" data-rating="3"></i>
+                        <i class="fas fa-star star" data-rating="4"></i>
+                        <i class="fas fa-star star" data-rating="5"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2" id="ratingText">請點擊星星進行評分</p>
+                </div>
+
+                <!-- Detailed Ratings -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">服務質量</label>
+                        <div class="star-rating" id="qualityRating">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">準時程度</label>
+                        <div class="star-rating" id="punctualityRating">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">溝通能力</label>
+                        <div class="star-rating" id="communicationRating">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-3">性價比</label>
+                        <div class="star-rating" id="valueRating">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Text -->
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">詳細評價</label>
+                    <textarea id="reviewText" rows="4" 
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                              placeholder="請分享您的服務體驗，這將幫助其他用戶了解這位提供者的服務質量..."></textarea>
+                    <p class="text-xs text-gray-500 mt-1">建議至少20個字符</p>
+                </div>
+
+                <!-- Upload Images -->
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">上傳圖片（可選）</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-500 transition duration-300">
+                        <i class="fas fa-camera text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-sm text-gray-600 mb-2">點擊上傳或拖放圖片到這裡</p>
+                        <p class="text-xs text-gray-500">支持 JPG, PNG, GIF 格式，每個文件不超過 5MB，最多3張</p>
+                        <input type="file" id="reviewImages" multiple accept="image/*" class="hidden">
+                        <button type="button" onclick="document.getElementById('reviewImages').click()" class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            選擇圖片
+                        </button>
+                    </div>
+                    <div id="reviewImagePreview" class="mt-4 grid grid-cols-3 gap-4">
+                        <!-- Image previews will be shown here -->
+                    </div>
+                </div>
+
+                <!-- Recommend to Others -->
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">是否推薦給其他人？</label>
+                    <div class="flex space-x-6">
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="recommend" value="yes" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                            <span class="ml-2 text-gray-900">會推薦</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="recommend" value="neutral" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                            <span class="ml-2 text-gray-900">中性</span>
+                        </label>
+                        <label class="inline-flex items-center">
+                            <input type="radio" name="recommend" value="no" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                            <span class="ml-2 text-gray-900">不會推薦</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitReviewBtn" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-md hover:bg-indigo-700 font-medium text-lg">
+                    <i class="fas fa-paper-plane mr-2"></i>提交評價
+                </button>
+            </form>
+        </div>
+
+        <!-- Tips -->
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <div class="flex">
+                <i class="fas fa-lightbulb text-blue-600 mt-0.5 mr-2"></i>
+                <div>
+                    <h5 class="text-sm font-medium text-blue-800">評價提示</h5>
+                    <ul class="text-sm text-blue-700 mt-1 list-disc list-inside">
+                        <li>請根據實際體驗進行客觀評價</li>
+                        <li>詳細的評價內容能幫助其他用戶做出更好的選擇</li>
+                        <li>上傳圖片可以讓評價更加生動和有說服力</li>
+                        <li>評價提交後將無法修改，請謹慎填寫</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentJob = null;
+        let currentProvider = null;
+        let uploadedImages = [];
+        let ratings = {
+            overall: 0,
+            quality: 0,
+            punctuality: 0,
+            communication: 0,
+            value: 0
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('job_id');
+
+        // Initialize page
+        window.addEventListener('DOMContentLoaded', function() {
+            if (!jobId) {
+                alert('無效的需求ID');
+                window.location.href = 'my-demands.html';
+                return;
+            }
+            
+            loadJobAndProvider();
+            initializeStarRatings();
+        });
+
+        // Load job and provider information
+        async function loadJobAndProvider() {
+            try {
+                // Load job
+                const jobResponse = await fetch(`tables/jobs/${jobId}`);
+                currentJob = await jobResponse.json();
+                
+                if (!currentJob) {
+                    alert('找不到需求信息');
+                    window.location.href = 'my-demands.html';
+                    return;
+                }
+                
+                // Load provider
+                if (currentJob.provider_id) {
+                    const providerResponse = await fetch(`tables/users/${currentJob.provider_id}`);
+                    currentProvider = await providerResponse.json();
+                }
+                
+                displayJobSummary();
+                
+            } catch (error) {
+                console.error('載入信息失敗:', error);
+                alert('載入信息失敗');
+                window.location.href = 'my-demands.html';
+            }
+        }
+
+        // Display job summary
+        function displayJobSummary() {
+            const container = document.getElementById('jobSummary');
+            
+            const providerInfo = currentProvider ? `
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-gray-900 mb-2">服務提供者</h4>
+                    <p class="text-gray-700">姓名：${currentProvider.name}</p>
+                    <p class="text-gray-700">專業技能：${(currentProvider.skills || []).join(', ')}</p>
+                    <p class="text-gray-700">評分：${currentProvider.rating > 0 ? currentProvider.rating.toFixed(1) : '暫無評價'}</p>
+                </div>
+            ` : '';
+            
+            container.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">${currentJob.title}</h3>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-sm px-3 py-1 rounded-full">
+                            ${currentJob.category}
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-green-600">MOP ${currentJob.budget}</div>
+                        <div class="text-sm text-gray-500">${currentJob.location}</div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-700 mb-4">${currentJob.description}</p>
+                
+                ${providerInfo}
+            `;
+        }
+
+        // Initialize star ratings
+        function initializeStarRatings() {
+            const ratingContainers = ['overallRating', 'qualityRating', 'punctualityRating', 'communicationRating', 'valueRating'];
+            
+            ratingContainers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                const stars = container.querySelectorAll('.star');
+                
+                stars.forEach((star, index) => {
+                    star.addEventListener('click', function() {
+                        const rating = index + 1;
+                        setRating(containerId, rating);
+                    });
+                    
+                    star.addEventListener('mouseenter', function() {
+                        const rating = index + 1;
+                        highlightStars(container, rating);
+                    });
+                });
+                
+                container.addEventListener('mouseleave', function() {
+                    const currentRating = getCurrentRating(containerId);
+                    highlightStars(container, currentRating);
+                });
+            });
+        }
+
+        // Set rating
+        function setRating(containerId, rating) {
+            const ratingMap = {
+                'overallRating': 'overall',
+                'qualityRating': 'quality',
+                'punctualityRating': 'punctuality',
+                'communicationRating': 'communication',
+                'valueRating': 'value'
+            };
+            
+            ratings[ratingMap[containerId]] = rating;
+            highlightStars(document.getElementById(containerId), rating);
+            updateRatingText();
+        }
+
+        // Get current rating
+        function getCurrentRating(containerId) {
+            const ratingMap = {
+                'overallRating': 'overall',
+                'qualityRating': 'quality',
+                'punctualityRating': 'punctuality',
+                'communicationRating': 'communication',
+                'valueRating': 'value'
+            };
+            
+            return ratings[ratingMap[containerId]];
+        }
+
+        // Highlight stars
+        function highlightStars(container, rating) {
+            const stars = container.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                    star.classList.remove('hover');
+                } else {
+                    star.classList.remove('active');
+                    star.classList.remove('hover');
+                }
+            });
+        }
+
+        // Update rating text
+        function updateRatingText() {
+            const ratingTexts = ['', '非常差', '差', '一般', '好', '非常好'];
+            const text = ratings.overall > 0 ? ratingTexts[ratings.overall] : '請點擊星星進行評分';
+            document.getElementById('ratingText').textContent = text;
+        }
+
+        // Image upload handling
+        document.getElementById('reviewImages').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const previewContainer = document.getElementById('reviewImagePreview');
+            
+            // Check total images
+            if (uploadedImages.length + files.length > 3) {
+                alert('最多只能上傳3張圖片');
+                return;
+            }
+            
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    alert(`圖片 ${file.name} 超過 5MB 限制`);
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    alert(`文件 ${file.name} 不是圖片格式`);
+                    return;
+                }
+                
+                uploadedImages.push(file);
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageDiv = document.createElement('div');
+                    imageDiv.className = 'relative';
+                    imageDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-24 object-cover rounded-lg border border-gray-200">
+                        <button type="button" onclick="removeReviewImage(this, '${file.name}')" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    previewContainer.appendChild(imageDiv);
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            // Clear input for next selection
+            e.target.value = '';
+        });
+
+        // Remove review image
+        function removeReviewImage(button, filename) {
+            button.parentElement.remove();
+            uploadedImages = uploadedImages.filter(img => img.name !== filename);
+        }
+
+        // Convert images to base64
+        async function convertImagesToBase64() {
+            const imagePromises = uploadedImages.map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: reader.result
+                    });
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            });
+            
+            return Promise.all(imagePromises);
+        }
+
+        // Handle form submission
+        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate ratings
+            if (ratings.overall === 0) {
+                alert('請進行整體評分');
+                return;
+            }
+            
+            if (ratings.quality === 0 || ratings.punctuality === 0 || ratings.communication === 0 || ratings.value === 0) {
+                alert('請完成所有詳細評分');
+                return;
+            }
+            
+            const reviewText = document.getElementById('reviewText').value;
+            if (reviewText.length < 20) {
+                alert('評價內容至少需要20個字符');
+                return;
+            }
+            
+            const recommend = document.querySelector('input[name="recommend"]:checked');
+            if (!recommend) {
+                alert('請選擇是否推薦給其他人');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitReviewBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>提交中...';
+            
+            try {
+                const images = await convertImagesToBase64();
+                
+                const review = {
+                    job_id: jobId,
+                    reviewer_id: localStorage.getItem('userId'),
+                    reviewee_id: currentJob.provider_id,
+                    reviewer_type: 'demander',
+                    overall_rating: ratings.overall,
+                    quality_rating: ratings.quality,
+                    punctuality_rating: ratings.punctuality,
+                    communication_rating: ratings.communication,
+                    value_rating: ratings.value,
+                    review_text: reviewText,
+                    images: images,
+                    recommend_to_others: recommend.value,
+                    created_at: Date.now()
+                };
+                
+                const response = await fetch('tables/reviews', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(review)
+                });
+                
+                if (response.ok) {
+                    // Update provider's average rating
+                    await updateProviderRating();
+                    
+                    alert('評價提交成功！感謝您的反饋。');
+                    window.location.href = 'my-demands.html';
+                } else {
+                    alert('提交評價失敗，請稍後再試');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>提交評價';
+                }
+                
+            } catch (error) {
+                console.error('提交評價錯誤:', error);
+                alert('提交評價時發生錯誤');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>提交評價';
+            }
+        });
+
+        // Update provider's average rating
+        async function updateProviderRating() {
+            try {
+                // Get all reviews for this provider
+                const response = await fetch(`tables/reviews?search=${currentJob.provider_id}`);
+                const result = await response.json();
+                
+                const providerReviews = result.data.filter(review => 
+                    review.reviewee_id === currentJob.provider_id && review.reviewer_type === 'demander'
+                );
+                
+                if (providerReviews.length > 0) {
+                    const totalRating = providerReviews.reduce((sum, review) => sum + review.overall_rating, 0);
+                    const averageRating = totalRating / providerReviews.length;
+                    
+                    // Update provider's rating
+                    await fetch(`tables/users/${currentJob.provider_id}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            rating: averageRating,
+                            total_reviews: providerReviews.length,
+                            updated_at: Date.now()
+                        })
+                    });
+                }
+                
+            } catch (error) {
+                console.error('更新提供者評分失敗:', error);
+            }
+        }
+    </script>
+</body>
+</html>

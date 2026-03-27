@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 測試頁面</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .error { color: red; background: #ffe6e6; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .success { color: green; background: #e6ffe6; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        button { margin: 5px; padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript 功能測試</h1>
+    <div id="testResults"></div>
+    
+    <h2>測試按鈕</h2>
+    <button id="test1">測試登入模態框</button>
+    <button id="test2">測試註冊模態框</button>
+    <button id="test3">測試發佈需求</button>
+    <button id="test4">測試瀏覽工作</button>
+    <button id="test5">測試即時對話</button>
+    
+    <!-- 測試用的模態框 -->
+    <div id="loginModal" class="hidden" style="border: 1px solid #ccc; padding: 20px; margin: 10px 0; background: #f9f9f9;">
+        <h3>登入模態框測試</h3>
+        <p>這是一個測試的登入模態框</p>
+    </div>
+    
+    <div id="registerModal" class="hidden" style="border: 1px solid #ccc; padding: 20px; margin: 10px 0; background: #f9f9f9;">
+        <h3>註冊模態框測試</h3>
+        <p>這是一個測試的註冊模態框</p>
+    </div>
+    
+    <div id="chatModal" class="hidden" style="border: 1px solid #ccc; padding: 20px; margin: 10px 0; background: #f9f9f9;">
+        <h3>即時對話模態框測試</h3>
+        <p>這是一個測試的對話模態框</p>
+    </div>
+
+    <script>
+        let testResults = [];
+        
+        function addResult(message, isError = false) {
+            const timestamp = new Date().toLocaleTimeString();
+            const resultDiv = document.getElementById('testResults');
+            const resultItem = document.createElement('div');
+            resultItem.className = isError ? 'error' : 'success';
+            resultItem.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            resultDiv.appendChild(resultItem);
+            
+            if (isError) {
+                console.error(message);
+            } else {
+                console.log(message);
+            }
+        }
+        
+        function testFunction(func, name) {
+            try {
+                if (typeof func === 'function') {
+                    func();
+                    addResult(`✅ ${name} 函數執行成功`);
+                    return true;
+                } else {
+                    addResult(`❌ ${name} 不是函數`, true);
+                    return false;
+                }
+            } catch (error) {
+                addResult(`❌ ${name} 函數錯誤: ${error.message}`, true);
+                return false;
+            }
+        }
+        
+        // 測試基本函數
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            addResult('顯示登入模態框');
+        }
+        
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.remove('hidden');
+            addResult('顯示註冊模態框');
+        }
+        
+        function showChatModal() {
+            document.getElementById('chatModal').classList.remove('hidden');
+            addResult('顯示對話模態框');
+        }
+        
+        function browseJobs() {
+            addResult('瀏覽工作功能被調用');
+        }
+        
+        function showPostJobModal() {
+            addResult('發佈需求功能被調用');
+        }
+        
+        // 綁定事件監聽器
+        document.addEventListener('DOMContentLoaded', function() {
+            addResult('DOM 內容加載完成');
+            
+            try {
+                // 綁定測試按鈕
+                document.getElementById('test1').addEventListener('click', function() {
+                    testFunction(showLoginModal, 'showLoginModal');
+                });
+                
+                document.getElementById('test2').addEventListener('click', function() {
+                    testFunction(showRegisterModal, 'showRegisterModal');
+                });
+                
+                document.getElementById('test3').addEventListener('click', function() {
+                    testFunction(showPostJobModal, 'showPostJobModal');
+                });
+                
+                document.getElementById('test4').addEventListener('click', function() {
+                    testFunction(browseJobs, 'browseJobs');
+                });
+                
+                document.getElementById('test5').addEventListener('click', function() {
+                    testFunction(showChatModal, 'showChatModal');
+                });
+                
+                addResult('✅ 測試按鈕事件監聽器綁定成功');
+                
+            } catch (error) {
+                addResult(`❌ 綁定事件監聽器時出錯: ${error.message}`, true);
+            }
+        });
+        
+        // 測試獲取元素
+        function testElementAccess() {
+            try {
+                const elements = [
+                    'loginBtn', 'registerBtn', 'chatBtn', 
+                    'browseJobs', 'postJob', 'viewAllJobs'
+                ];
+                
+                elements.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        addResult(`✅ 找到元素: ${id}`);
+                    } else {
+                        addResult(`⚠️ 未找到元素: ${id}（這可能是正常的）`);
+                    }
+                });
+                
+            } catch (error) {
+                addResult(`❌ 測試元素訪問時出錯: ${error.message}`, true);
+            }
+        }
+        
+        // 延遲執行元素測試
+        setTimeout(testElementAccess, 1000);
+        
+        addResult('測試頁面加載完成，請點擊上面的按鈕測試功能');
+    </script>
+</body>
+</html>

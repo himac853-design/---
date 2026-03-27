@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郵件通知 - 澳門勞務平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-2xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-envelope mr-2"></i>郵件通知系統
+            </h1>
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                <h3 class="text-sm font-medium text-blue-800 mb-2">系統說明</h3>
+                <p class="text-sm text-blue-700">
+                    這是一個演示用的郵件通知頁面。在實際應用中，這些郵件將由後端系統自動發送給相關用戶。
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- New Job Match Notification -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                        <i class="fas fa-bell mr-2"></i>新的工作機會通知
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">當有與您技能匹配的新需求發佈時，您會收到此類通知。</p>
+                    
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-blue-500 text-sm">
+                        <strong>主題：</strong>新的工作機會 - 水電維修服務<br>
+                        <strong>內容：</strong>有一個新的水電維修需求：住宅水電維修，預算MOP 1500，地點：澳門半島。點擊連結查看詳情並申請匹配。
+                    </div>
+                </div>
+
+                <!-- Application Notification -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                        <i class="fas fa-user-check mr-2"></i>申請通知
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">當有提供者申請您的需求時，您會收到此類通知。</p>
+                    
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-green-500 text-sm">
+                        <strong>主題：</strong>新的匹配申請<br>
+                        <strong>內容：</strong>張先生申請了您的需求「住宅水電維修」，報價 MOP 1200。請登錄平台查看申請詳情並決定是否接受。
+                    </div>
+                </div>
+
+                <!-- Match Confirmation -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                        <i class="fas fa-handshake mr-2"></i>匹配確認通知
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">當需求者接受您的申請時，雙方會收到此類確認通知。</p>
+                    
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-purple-500 text-sm">
+                        <strong>主題：</strong>匹配成功確認<br>
+                        <strong>內容：</strong>恭喜！您對「住宅水電維修」的申請已被接受。平台將收取 MOP 1 服務費。以下是對方的聯絡信息：姓名：李先生，電話：6688****，電郵：li**@example.com
+                    </div>
+                </div>
+
+                <!-- Service Completion -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                        <i class="fas fa-check-circle mr-2"></i>服務完成通知
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">當服務完成後，系統會通知雙方進行評價。</p>
+                    
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-orange-500 text-sm">
+                        <strong>主題：</strong>服務完成 - 請進行評價<br>
+                        <strong>內容：</strong>您的水電維修需求已完成。請登錄平台對服務進行評價，您的評價將幫助其他用戶做出更好的選擇。
+                    </div>
+                </div>
+
+                <!-- Password Reset -->
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                        <i class="fas fa-key mr-2"></i>密碼重置通知
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-3">當用戶請求重置密碼時，會收到此類郵件。</p>
+                    
+                    <div class="bg-gray-50 p-3 rounded border-l-4 border-red-500 text-sm">
+                        <strong>主題：</strong>密碼重置請求<br>
+                        <strong>內容：</strong>您請求重置密碼。請點擊以下連結重置您的密碼（連結24小時內有效）：[重置密碼連結]
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="index.html" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200">
+                    <i class="fas fa-arrow-left mr-2"></i>返回首頁
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

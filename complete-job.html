@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完成需求 - 澳門勞務平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">澳門勞務平台</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="my-demands.html" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-arrow-left mr-1"></i>返回我的需求
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">完成需求</h2>
+            <p class="text-gray-600">確認需求完成並對服務提供者進行評價</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="mb-8">
+            <div class="flex items-center">
+                <div class="flex items-center text-green-600">
+                    <div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <span class="ml-2 text-sm font-medium">確認完成</span>
+                </div>
+                <div class="flex-1 border-t-2 border-gray-300 mx-4"></div>
+                <div class="flex items-center text-gray-400">
+                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center">
+                        2
+                    </div>
+                    <span class="ml-2 text-sm font-medium">互相評價</span>
+                </div>
+                <div class="flex-1 border-t-2 border-gray-300 mx-4"></div>
+                <div class="flex items-center text-gray-400">
+                    <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center">
+                        3
+                    </div>
+                    <span class="ml-2 text-sm font-medium">完成</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Details -->
+        <div id="jobDetails" class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <!-- Job details will be loaded here -->
+        </div>
+
+        <!-- Completion Form -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">
+                <i class="fas fa-clipboard-check mr-2"></i>確認完成
+            </h3>
+            
+            <form id="completionForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">完成日期</label>
+                        <input type="date" id="completionDate" required 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">實際花費</label>
+                        <input type="number" id="actualCost" min="0" step="50" required 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                               placeholder="實際支付的費用">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">完成備註</label>
+                    <textarea id="completionNotes" rows="3" 
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                              placeholder="描述完成情況、服務質量等..."></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">上傳完成圖片</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-500 transition duration-300">
+                        <i class="fas fa-camera text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-sm text-gray-600 mb-2">點擊上傳或拖放圖片到這裡</p>
+                        <p class="text-xs text-gray-500">支持 JPG, PNG, GIF 格式，每個文件不超過 5MB，最多5張</p>
+                        <input type="file" id="completionImages" multiple accept="image/*" class="hidden">
+                        <button type="button" onclick="document.getElementById('completionImages').click()" class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition duration-300">
+                            選擇圖片
+                        </button>
+                    </div>
+                    <div id="completionImagePreview" class="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <!-- Image previews will be shown here -->
+                    </div>
+                </div>
+                
+                <div class="flex items-center mb-6">
+                    <input type="checkbox" id="confirmCompletion" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                    <label for="confirmCompletion" class="ml-2 block text-sm text-gray-900">
+                        我確認此需求已經完成，並同意支付平台服務費 MOP 1
+                    </label>
+                </div>
+                
+                <button type="submit" id="completeBtn" class="w-full bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700 font-medium">
+                    <i class="fas fa-check mr-2"></i>確認完成並前往評價
+                </button>
+            </form>
+        </div>
+
+        <!-- Warning Message -->
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <div class="flex">
+                <i class="fas fa-exclamation-triangle text-yellow-600 mt-0.5 mr-2"></i>
+                <div>
+                    <h5 class="text-sm font-medium text-yellow-800">重要提示</h5>
+                    <p class="text-sm text-yellow-700 mt-1">
+                        確認完成後，平台將收取 MOP 1 的服務費用。雙方將有機會互相評價，評價將公開顯示在用戶檔案中。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentJob = null;
+        let uploadedImages = [];
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('job_id');
+
+        // Load job details on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            if (!jobId) {
+                alert('無效的需求ID');
+                window.location.href = 'my-demands.html';
+                return;
+            }
+            
+            loadJobDetails();
+            loadProviderInfo();
+            
+            // Set today's date as default
+            document.getElementById('completionDate').valueAsDate = new Date();
+        });
+
+        // Load job details
+        async function loadJobDetails() {
+            try {
+                const response = await fetch(`tables/jobs/${jobId}`);
+                currentJob = await response.json();
+                
+                if (!currentJob) {
+                    alert('找不到需求信息');
+                    window.location.href = 'my-demands.html';
+                    return;
+                }
+                
+                displayJobDetails();
+                
+            } catch (error) {
+                console.error('載入需求詳情失敗:', error);
+                alert('載入需求詳情失敗');
+                window.location.href = 'my-demands.html';
+            }
+        }
+
+        // Display job details
+        function displayJobDetails() {
+            const container = document.getElementById('jobDetails');
+            
+            const imagesHtml = currentJob.images && currentJob.images.length > 0 ?
+                `<div class="flex space-x-2 mb-4">
+                    ${currentJob.images.slice(0, 4).map(img => 
+                        `<img src="${img.data}" alt="${img.name}" class="w-16 h-16 object-cover rounded border">`
+                    ).join('')}
+                    ${currentJob.images.length > 4 ? `<span class="text-sm text-gray-500">+${currentJob.images.length - 4}張</span>` : ''}
+                </div>` : '';
+            
+            container.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">${currentJob.title}</h3>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-sm px-3 py-1 rounded-full">
+                            ${currentJob.category}
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-green-600">MOP ${currentJob.budget}</div>
+                        <div class="text-sm text-gray-500">${currentJob.location}</div>
+                    </div>
+                </div>
+                
+                ${imagesHtml}
+                
+                <p class="text-gray-700 mb-4">${currentJob.description}</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-600">
+                    <div><i class="fas fa-calendar mr-1"></i>${new Date(currentJob.service_date).toLocaleDateString()}</div>
+                    <div><i class="fas fa-clock mr-1"></i>${currentJob.estimated_duration}</div>
+                    <div><i class="fas fa-exclamation-circle mr-1"></i>${currentJob.urgency}</div>
+                    <div><i class="fas fa-user mr-1"></i>需求者</div>
+                </div>
+            `;
+        }
+
+        // Load provider information
+        async function loadProviderInfo() {
+            if (currentJob.provider_id) {
+                try {
+                    const response = await fetch(`tables/users/${currentJob.provider_id}`);
+                    const provider = await response.json();
+                    
+                    // Add provider info to the job details section
+                    const jobDetails = document.getElementById('jobDetails');
+                    const providerInfo = document.createElement('div');
+                    providerInfo.className = 'mt-4 p-4 bg-gray-50 rounded-lg';
+                    providerInfo.innerHTML = `
+                        <h4 class="font-medium text-gray-900 mb-2">
+                            <i class="fas fa-user-tie mr-2"></i>服務提供者
+                        </h4>
+                        <p class="text-gray-700">姓名：${provider.name}</p>
+                        <p class="text-gray-700">專業技能：${(provider.skills || []).join(', ')}</p>
+                        <p class="text-gray-700">評分：${provider.rating > 0 ? provider.rating.toFixed(1) : '暫無評價'}</p>
+                    `;
+                    jobDetails.appendChild(providerInfo);
+                    
+                } catch (error) {
+                    console.error('載入提供者信息失敗:', error);
+                }
+            }
+        }
+
+        // Image upload handling
+        document.getElementById('completionImages').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const previewContainer = document.getElementById('completionImagePreview');
+            
+            // Check total images
+            if (uploadedImages.length + files.length > 5) {
+                alert('最多只能上傳5張圖片');
+                return;
+            }
+            
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    alert(`圖片 ${file.name} 超過 5MB 限制`);
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    alert(`文件 ${file.name} 不是圖片格式`);
+                    return;
+                }
+                
+                uploadedImages.push(file);
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageDiv = document.createElement('div');
+                    imageDiv.className = 'relative';
+                    imageDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-20 object-cover rounded-lg border border-gray-200">
+                        <button type="button" onclick="removeCompletionImage(this, '${file.name}')" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    previewContainer.appendChild(imageDiv);
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            // Clear input for next selection
+            e.target.value = '';
+        });
+
+        // Remove completion image
+        function removeCompletionImage(button, filename) {
+            button.parentElement.remove();
+            uploadedImages = uploadedImages.filter(img => img.name !== filename);
+        }
+
+        // Convert images to base64
+        async function convertImagesToBase64() {
+            const imagePromises = uploadedImages.map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve({
+                        name: file.name,
+                        type: file.type,
+                        size: file.size,
+                        data: reader.result
+                    });
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            });
+            
+            return Promise.all(imagePromises);
+        }
+
+        // Handle form submission
+        document.getElementById('completionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!document.getElementById('confirmCompletion').checked) {
+                alert('請確認同意平台服務費用');
+                return;
+            }
+            
+            const completeBtn = document.getElementById('completeBtn');
+            completeBtn.disabled = true;
+            completeBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>處理中...';
+            
+            try {
+                const completionDate = document.getElementById('completionDate').value;
+                const actualCost = document.getElementById('actualCost').value;
+                const completionNotes = document.getElementById('completionNotes').value;
+                
+                // Convert images
+                const images = await convertImagesToBase64();
+                
+                // Update job status
+                const updateData = {
+                    is_completed: true,
+                    completed_at: new Date(completionDate).getTime(),
+                    actual_cost: actualCost,
+                    completion_notes: completionNotes,
+                    completion_images: images,
+                    updated_at: Date.now()
+                };
+                
+                const response = await fetch(`tables/jobs/${jobId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updateData)
+                });
+                
+                if (response.ok) {
+                    // Redirect to review page
+                    window.location.href = `job-review.html?job_id=${jobId}`;
+                } else {
+                    alert('完成需求失敗，請稍後再試');
+                    completeBtn.disabled = false;
+                    completeBtn.innerHTML = '<i class="fas fa-check mr-2"></i>確認完成並前往評價';
+                }
+                
+            } catch (error) {
+                console.error('完成需求錯誤:', error);
+                alert('完成需求時發生錯誤');
+                completeBtn.disabled = false;
+                completeBtn.innerHTML = '<i class="fas fa-check mr-2"></i>確認完成並前往評價';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瀏覽工作 - 澳門人力服務平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .filter-section { transition: all 0.3s ease; }
+        .job-card { transition: all 0.3s ease; }
+        .job-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold text-indigo-600">澳門人力服務平台</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="postJob" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">
+                        <i class="fas fa-plus-circle mr-1"></i>發佈需求
+                    </button>
+                    <button id="chatBtn" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium relative">
+                        <i class="fas fa-comments mr-1"></i>即時對話
+                        <span id="unreadBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <div id="authSection" class="flex items-center space-x-2">
+                        <button id="loginBtn" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">
+                            登入
+                        </button>
+                        <button id="registerBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">
+                            註冊
+                        </button>
+                    </div>
+                    <div id="userSection" class="hidden items-center space-x-2">
+                        <span id="userName" class="text-gray-700 font-medium"></span>
+                        <button id="logoutBtn" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filters Sidebar -->
+            <div class="lg:w-1/4">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-gray-900">篩選條件</h3>
+                        <button id="clearFilters" class="text-sm text-indigo-600 hover:text-indigo-800">
+                            清除全部
+                        </button>
+                    </div>
+                    
+                    <!-- Search -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">關鍵字搜尋</label>
+                        <div class="relative">
+                            <input type="text" id="searchKeyword" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="搜尋標題或描述">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Category Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">服務類別</label>
+                        <select id="categoryFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">全部類別</option>
+                            <option value="水電維修">水電維修</option>
+                            <option value="裝修工程">裝修工程</option>
+                            <option value="清潔服務">清潔服務</option>
+                            <option value="搬家服務">搬家服務</option>
+                            <option value="電腦維修">電腦維修</option>
+                            <option value="家電維修">家電維修</option>
+                            <option value="美容美髮">美容美髮</option>
+                            <option value="健身教練">健身教練</option>
+                            <option value="攝影服務">攝影服務</option>
+                            <option value="翻譯服務">翻譯服務</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Budget Range -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">預算範圍</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="budget" value="" class="mr-2" checked>
+                                <span class="text-sm">不限</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="budget" value="0-500" class="mr-2">
+                                <span class="text-sm">MOP 0 - 500</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="budget" value="500-2000" class="mr-2">
+                                <span class="text-sm">MOP 500 - 2,000</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="budget" value="2000-5000" class="mr-2">
+                                <span class="text-sm">MOP 2,000 - 5,000</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="budget" value="5000+" class="mr-2">
+                                <span class="text-sm">MOP 5,000+</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">狀態</label>
+                        <select id="statusFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">全部狀態</option>
+                            <option value="pending">待匹配</option>
+                            <option value="matched">已匹配</option>
+                            <option value="in_progress">進行中</option>
+                            <option value="completed">已完成</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Location Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">地點</label>
+                        <select id="locationFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">全部地點</option>
+                            <option value="澳門半島">澳門半島</option>
+                            <option value="氹仔">氹仔</option>
+                            <option value="路環">路環</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Apply Filter Button -->
+                    <button id="applyFilters" class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 font-medium">
+                        應用篩選
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Jobs List -->
+            <div class="lg:w-3/4">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">瀏覽需求</h2>
+                    <div class="flex items-center space-x-4">
+                        <select id="sortBy" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="created_at">最新發佈</option>
+                            <option value="budget">按預算排序</option>
+                            <option value="title">按標題排序</option>
+                        </select>
+                        <div class="flex border border-gray-300 rounded-md">
+                            <button id="gridView" class="px-3 py-2 text-gray-600 hover:text-indigo-600">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button id="listView" class="px-3 py-2 text-gray-600 hover:text-indigo-600">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Jobs will be loaded here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="flex justify-center items-center space-x-2 mt-8">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentPage = 1;
+        let currentView = 'grid';
+        let currentUser = null;
+        let filters = {
+            keyword: '',
+            category: '',
+            budget: '',
+            status: '',
+            location: '',
+            sort: 'created_at'
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthStatus();
+            currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            loadJobs();
+            setupEventListeners();
+            checkUnreadMessages();
+        });
+        
+        function setupEventListeners() {
+            // Navigation
+            document.getElementById('postJob').addEventListener('click', () => {
+                if (!currentUser) {
+                    alert('請先登入');
+                    showLoginModal();
+                    return;
+                }
+                window.location.href = 'post-job.html';
+            });
+            
+            document.getElementById('chatBtn').addEventListener('click', showChatModal);
+            
+            // Filters
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('clearFilters').addEventListener('click', clearFilters);
+            
+            // Search and sort
+            document.getElementById('searchKeyword').addEventListener('input', debounce(applyFilters, 500));
+            document.getElementById('sortBy').addEventListener('change', applyFilters);
+            
+            // View toggle
+            document.getElementById('gridView').addEventListener('click', () => setView('grid'));
+            document.getElementById('listView').addEventListener('click', () => setView('list'));
+            
+            // Filter inputs
+            ['categoryFilter', 'statusFilter', 'locationFilter'].forEach(id => {
+                document.getElementById(id).addEventListener('change', applyFilters);
+            });
+            
+            // Budget radio buttons
+            document.querySelectorAll('input[name="budget"]').forEach(radio => {
+                radio.addEventListener('change', applyFilters);
+            });
+        }
+        
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        function applyFilters() {
+            filters.keyword = document.getElementById('searchKeyword').value;
+            filters.category = document.getElementById('categoryFilter').value;
+            filters.status = document.getElementById('statusFilter').value;
+            filters.location = document.getElementById('locationFilter').value;
+            filters.sort = document.getElementById('sortBy').value;
+            
+            // Get budget from radio buttons
+            const budgetRadio = document.querySelector('input[name="budget"]:checked');
+            filters.budget = budgetRadio ? budgetRadio.value : '';
+            
+            currentPage = 1;
+            loadJobs();
+        }
+        
+        function clearFilters() {
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('sortBy').value = 'created_at';
+            document.querySelector('input[name="budget"][value=""]').checked = true;
+            
+            filters = {
+                keyword: '',
+                category: '',
+                budget: '',
+                status: '',
+                location: '',
+                sort: 'created_at'
+            };
+            
+            currentPage = 1;
+            loadJobs();
+        }
+        
+        function setView(view) {
+            currentView = view;
+            document.getElementById('gridView').classList.toggle('bg-indigo-100', view === 'grid');
+            document.getElementById('listView').classList.toggle('bg-indigo-100', view === 'list');
+            loadJobs();
+        }
+        
+        async function loadJobs() {
+            try {
+                // Build query parameters
+                const params = new URLSearchParams();
+                params.append('page', currentPage);
+                params.append('limit', currentView === 'grid' ? 12 : 10);
+                params.append('sort', filters.sort);
+                
+                // Add filters - ensure we only show pending jobs for providers to apply
+                if (filters.keyword) params.append('search', filters.keyword);
+                if (filters.category) params.append('category', filters.category);
+                // If no status filter is specified, default to pending
+                if (filters.status) {
+                    params.append('status', filters.status);
+                } else {
+                    params.append('status', 'pending');
+                }
+                if (filters.location) params.append('location', filters.location);
+                
+                const response = await fetch(`tables/jobs?${params.toString()}`);
+                const result = await response.json();
+                
+                const container = document.getElementById('jobsContainer');
+                container.innerHTML = '';
+                
+                if (result.data && result.data.length > 0) {
+                    // Filter out own jobs and only show jobs that can be applied for
+                    const filteredJobs = result.data.filter(job => {
+                        const isOwnJob = currentUser && job.user_id === currentUser.id;
+                        const canShow = job.status === 'pending' && !isOwnJob;
+                        return canShow;
+                    });
+                    
+                    if (filteredJobs.length > 0) {
+                        filteredJobs.forEach(job => {
+                            const jobElement = currentView === 'grid' ? createJobCard(job) : createJobListItem(job);
+                            container.appendChild(jobElement);
+                        });
+                        
+                        // Render pagination
+                        renderPagination(result.total, result.page, result.limit);
+                    } else {
+                        container.innerHTML = '<div class="col-span-full text-center py-12"><i class="fas fa-search text-gray-400 text-4xl mb-4"></i><p class="text-gray-500">暫無符合條件的需求</p></div>';
+                    }
+                } else {
+                    container.innerHTML = '<div class="col-span-full text-center py-12"><i class="fas fa-search text-gray-400 text-4xl mb-4"></i><p class="text-gray-500">暫無符合條件的需求</p></div>';
+                }
+            } catch (error) {
+                console.error('加載工作失敗:', error);
+                document.getElementById('jobsContainer').innerHTML = '<div class="col-span-full text-center py-12 text-red-600">加載失敗，請重試</div>';
+            }
+        }
+        
+        function createJobCard(job) {
+            const card = document.createElement('div');
+            card.className = 'job-card bg-white rounded-lg shadow-md p-6';
+            
+            const statusColor = {
+                'pending': 'bg-yellow-100 text-yellow-800',
+                'matched': 'bg-blue-100 text-blue-800',
+                'in_progress': 'bg-purple-100 text-purple-800',
+                'completed': 'bg-green-100 text-green-800'
+            };
+            
+            const statusText = {
+                'pending': '待匹配',
+                'matched': '已匹配',
+                'in_progress': '進行中',
+                'completed': '已完成'
+            };
+            
+            const urgencyColor = {
+                'normal': 'bg-gray-100 text-gray-800',
+                'urgent': 'bg-orange-100 text-orange-800',
+                'very_urgent': 'bg-red-100 text-red-800'
+            };
+            
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <h3 class="text-lg font-semibold text-gray-900 line-clamp-2">${job.title}</h3>
+                    <span class="px-2 py-1 rounded-full text-xs font-medium ${statusColor[job.status] || 'bg-gray-100 text-gray-800'}">
+                        ${statusText[job.status] || '未知'}
+                    </span>
+                </div>
+                
+                <p class="text-gray-600 mb-4 line-clamp-3">${job.description}</p>
+                
+                <div class="flex items-center justify-between text-sm text-gray-500 mb-3">
+                    <span><i class="fas fa-tag mr-1"></i>${job.category}</span>
+                    <span><i class="fas fa-map-marker-alt mr-1"></i>${job.location}</span>
+                </div>
+                
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                        <span><i class="fas fa-calendar mr-1"></i>${new Date(job.created_at).toLocaleDateString()}</span>
+                        <span class="text-indigo-600 font-semibold">
+                            ${job.budget > 0 ? `MOP ${job.budget}` : '面議'}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-2">
+                    <button onclick="viewJobDetails('${job.id}')" class="flex-1 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 text-sm font-medium">
+                        查看詳情
+                    </button>
+                    ${canApplyForJob(job) ? `
+                    <button onclick="applyForJob('${job.id}')" class="flex-1 bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 text-sm font-medium">
+                        申請匹配
+                    </button>` : ''}
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function canApplyForJob(job) {
+            if (!currentUser) return false;
+            if (currentUser.user_type !== 'provider') return false;
+            if (job.status !== 'pending') return false;
+            
+            // Additional check: make sure the job is not owned by current user
+            if (job.user_id === currentUser.id) return false;
+            
+            return true;
+        }
+        
+        async function applyForJob(jobId) {
+            if (!currentUser) {
+                alert('請先登入');
+                showLoginModal();
+                return;
+            }
+            
+            if (currentUser.user_type !== 'provider') {
+                alert('只有技術供應者才能申請工作');
+                return;
+            }
+            
+            if (!confirm('確定要申請匹配這個需求嗎？')) {
+                return;
+            }
+            
+            try {
+                // 載入郵件通知模組
+                const emailScript = document.createElement('script');
+                emailScript.src = 'js/email-notifications.js';
+                await new Promise((resolve, reject) => {
+                    emailScript.onload = resolve;
+                    emailScript.onerror = reject;
+                    document.head.appendChild(emailScript);
+                });
+                
+                // 檢查是否已經申請過
+                const existingApps = await fetch(`tables/applications?search=${jobId}&limit=100`);
+                const appsResult = await existingApps.json();
+                const hasApplied = appsResult.data.some(app => app.provider_id === currentUser.id);
+                
+                if (hasApplied) {
+                    alert('您已經申請過這個需求了');
+                    return;
+                }
+                
+                // 獲取工作詳情
+                const jobResponse = await fetch(`tables/jobs/${jobId}`);
+                const job = await jobResponse.json();
+                
+                // 獲取提供者詳細信息
+                const providerResponse = await fetch(`tables/users/${currentUser.id}`);
+                const provider = await providerResponse.json();
+                
+                // 創建申請記錄
+                const application = {
+                    job_id: jobId,
+                    provider_id: currentUser.id,
+                    status: 'pending',
+                    message: `我對您的需求「${job.title}」很感興趣，希望能為您提供服務。`,
+                    created_at: Date.now(),
+                    updated_at: Date.now()
+                };
+                
+                const response = await fetch('tables/applications', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(application)
+                });
+                
+                if (response.ok) {
+                    const applicationResult = await response.json();
+                    
+                    // 發送系統通知
+                    const notification = {
+                        user_id: job.client_id,
+                        type: 'new_application',
+                        title: '新的匹配申請',
+                        content: `${currentUser.name} 申請了您的需求：${job.title}`,
+                        is_read: false,
+                        created_at: Date.now()
+                    };
+                    
+                    await fetch('tables/notifications', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(notification)
+                    });
+                    
+                    // 發送郵件通知
+                    if (window.emailNotification) {
+                        const emailData = {
+                            job: job,
+                            provider: provider,
+                            application: applicationResult
+                        };
+                        
+                        window.emailNotification.sendNewApplicationEmail(emailData).then(emailSent => {
+                            if (emailSent) {
+                                console.log('郵件通知已發送給需求方');
+                            } else {
+                                console.log('郵件通知發送失敗，但申請已成功提交');
+                            }
+                        });
+                    }
+                    
+                    alert('申請成功！需求方將會收到通知。');
+                    loadJobs(); // 刷新列表
+                } else {
+                    alert('申請失敗，請重試');
+                }
+            } catch (error) {
+                console.error('申請匹配失敗:', error);
+                alert('申請失敗，請重試');
+            }
+        }
+        
+        function createJobListItem(job) {
+            const item = document.createElement('div');
+            item.className = 'job-card bg-white rounded-lg shadow-md p-6';
+            
+            const statusColor = {
+                'pending': 'bg-yellow-100 text-yellow-800',
+                'matched': 'bg-blue-100 text-blue-800',
+                'in_progress': 'bg-purple-100 text-purple-800',
+                'completed': 'bg-green-100 text-green-800'
+            };
+            
+            const statusText = {
+                'pending': '待匹配',
+                'matched': '已匹配',
+                'in_progress': '進行中',
+                'completed': '已完成'
+            };
+            
+            item.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">${job.title}</h3>
+                            <span class="ml-3 px-2 py-1 rounded-full text-xs font-medium ${statusColor[job.status] || 'bg-gray-100 text-gray-800'}">
+                                ${statusText[job.status] || '未知'}
+                            </span>
+                        </div>
+                        <p class="text-gray-600 mb-3">${job.description}</p>
+                        <div class="flex items-center space-x-6 text-sm text-gray-500">
+                            <span><i class="fas fa-tag mr-1"></i>${job.category}</span>
+                            <span><i class="fas fa-map-marker-alt mr-1"></i>${job.location}</span>
+                            <span><i class="fas fa-calendar mr-1"></i>${new Date(job.created_at).toLocaleDateString()}</span>
+                            <span class="text-indigo-600 font-semibold">${job.budget > 0 ? `MOP ${job.budget}` : '面議'}</span>
+                        </div>
+                    </div>
+                    <div class="ml-6 flex flex-col space-y-2">
+                        <button onclick="viewJobDetails('${job.id}')" class="text-indigo-600 hover:text-indigo-800">
+                            <i class="fas fa-chevron-right text-xl"></i>
+                        </button>
+                        ${canApplyForJob(job) ? `
+                        <button onclick="applyForJob('${job.id}')" class="bg-green-600 text-white px-3 py-1 rounded-md hover:bg-green-700 text-sm font-medium">
+                            申請匹配
+                        </button>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            return item;
+        }
+        
+        function renderPagination(total, page, limit) {
+            const totalPages = Math.ceil(total / limit);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            if (page > 1) {
+                html += `<button onclick="goToPage(${page - 1})" class="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"><i class="fas fa-chevron-left"></i></button>`;
+            }
+            
+            // Page numbers
+            const startPage = Math.max(1, page - 2);
+            const endPage = Math.min(totalPages, page + 2);
+            
+            if (startPage > 1) {
+                html += `<button onclick="goToPage(1)" class="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50">1</button>`;
+                if (startPage > 2) {
+                    html += `<span class="px-2">...</span>`;
+                }
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const activeClass = i === page ? 'bg-indigo-600 text-white' : 'text-gray-700 hover:bg-gray-50';
+                html += `<button onclick="goToPage(${i})" class="px-3 py-2 border border-gray-300 rounded-md ${activeClass}">${i}</button>`;
+            }
+            
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    html += `<span class="px-2">...</span>`;
+                }
+                html += `<button onclick="goToPage(${totalPages})" class="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50">${totalPages}</button>`;
+            }
+            
+            // Next button
+            if (page < totalPages) {
+                html += `<button onclick="goToPage(${page + 1})" class="px-3 py-2 border border-gray-300 rounded-md hover:bg-gray-50"><i class="fas fa-chevron-right"></i></button>`;
+            }
+            
+            pagination.innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            loadJobs();
+            window.scrollTo(0, 0);
+        }
+        
+        function viewJobDetails(jobId) {
+            window.location.href = `job-details.html?id=${jobId}`;
+        }
+    </script>
+
+    <!-- Admin Login Section -->
+    <section class="py-8 bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <a href="admin.html" class="text-gray-500 hover:text-indigo-600 text-sm">
+                <i class="fas fa-cog mr-1"></i>管理員登入
+            </a>
+        </div>
+    </section>
+</body>
+</html>
